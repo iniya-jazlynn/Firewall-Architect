@@ -1814,16 +1814,7 @@ function drawPackets() {
       ctx.closePath();
       ctx.fill();
       ctx.stroke();
-    } else if (
-    (gameState.current === GAME_STATES.PLAYING ||
-      gameState.current === GAME_STATES.PAUSED) &&
-    (e.code === "Escape" || e.code === "KeyP")
-  ) {
-    gameState.current =
-      gameState.current === GAME_STATES.PLAYING
-        ? GAME_STATES.PAUSED
-        : GAME_STATES.PLAYING;
-  } else if (pkt.attackType === "DENIAL_OF_SERVICE") {
+    } else if (pkt.attackType === "DENIAL_OF_SERVICE") {
       // Pulsing multi-ring flood burst
       const pulse = 2 * Math.sin(gameState.elapsedTime * 10);
       ctx.beginPath();
